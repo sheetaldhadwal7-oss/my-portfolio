@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Premium Portfolio</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <h2 class="logo">Vision</h2>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Hi, I'm <span>Vision</span></h1>
+  <h2><span id="typing"></span></h2>
+  <a href="#contact" class="btn">Let's Connect</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about" data-aos="fade-up">
+  <h2>About Me</h2>
+  <p>
+    I am a Communication & Soft Skills Trainer who has conducted 40+ sessions
+    across Punjab & Himachal, helping students gain confidence, clarity and real-world exposure.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="dark" data-aos="fade-up">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="card">Public Speaking</div>
+    <div class="card">GD Moderation</div>
+    <div class="card">AI in Learning</div>
+    <div class="card">Sales Training</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" data-aos="fade-up">
+  <h2>My Work</h2>
+  <div class="grid">
+    <div class="card glass">
+      <h3>40+ Workshops</h3>
+      <p>Conducted sessions across schools & colleges.</p>
+    </div>
+    <div class="card glass">
+      <h3>AI + Soft Skills</h3>
+      <p>Integrated AI into communication learning.</p>
+    </div>
+    <div class="card glass">
+      <h3>Sales Project</h3>
+      <p>Real-world student selling initiative.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="dark" data-aos="fade-up">
+  <h2>Contact</h2>
+  <p>Email: your@email.com</p>
+</section>
+
+<!-- SCRIPTS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+  AOS.init();
+
+  // Typing Effect
+  const text = ["Trainer", "Educator", "Mentor"];
+  let i = 0, j = 0;
+  let currentText = "", isDeleting = false;
+
+  function type() {
+    if (i < text.length) {
+      if (!isDeleting && j <= text[i].length) {
+        currentText = text[i].substring(0, j++);
+      } else if (isDeleting && j >= 0) {
+        currentText = text[i].substring(0, j--);
+      }
+
+      document.getElementById("typing").innerHTML = currentText;
+
+      if (j === text[i].length) isDeleting = true;
+      if (j === 0) {
+        isDeleting = false;
+        i = (i + 1) % text.length;
+      }
+    }
+    setTimeout(type, 100);
+  }
+
+  type();
+</script>
+
+</body>
+</html>
